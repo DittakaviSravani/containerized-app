@@ -1,0 +1,37 @@
+
+name: Containerized App CI
+
+# Run CI when code is pushed or a PR targets main
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  # Allow manual execution from GitHub Actions
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build and Validate
+    runs-on: ubuntu-latest
+
+    steps:
+      # Download repository source code
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Build the FastAPI Docker image
+      - name: Build Docker image
+        run: docker build -t containerized-app:ci .
+
+      # Validate Docker Compose configuration
+      - name: Validate Docker Compose
+        run: docker compose config -q
+        env:
+          POSTGRES_DB: appdb
+          POSTGRES_USER: appuser
+          POSTGRES_PASSWORD: ci-test-password
