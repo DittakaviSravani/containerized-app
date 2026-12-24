@@ -26,7 +26,19 @@ jobs:
 
       # Build the FastAPI Docker image
       - name: Build Docker image
-        run: docker build -t containerized-app:ci .
+        run: docker compose build app
+        env:
+          POSTGRES_DB: appdb
+          POSTGRES_USER: appuser
+          POSTGRES_PASSWORD: ci-test-password
+
+      # Run automated application tests
+      - name: Run tests
+        run: docker compose run --rm app python -m pytest tests/ -v
+        env:
+          POSTGRES_DB: appdb
+          POSTGRES_USER: appuser
+          POSTGRES_PASSWORD: ci-test-password
 
       # Validate Docker Compose configuration
       - name: Validate Docker Compose
