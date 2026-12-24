@@ -1,8 +1,10 @@
+
 services:
 
   # Python application service
   app:
     build: .
+    image: containerized-app:ci
     container_name: fastapi-app
     ports:
       - "8000:8000"
