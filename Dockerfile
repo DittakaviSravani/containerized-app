@@ -10,6 +10,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy application code
 COPY app/ .
 
+COPY tests/ ./tests/
+
 # Copy database migration files
 COPY db/ ./db/
 
